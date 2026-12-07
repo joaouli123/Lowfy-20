@@ -1643,7 +1643,7 @@ export default function Landing() {
           <ul>
             <li><a href="/ai-tools" title="39 Ferramentas de IA Inclusas - Cancele Canva, Semrush e ChatGPT. Tudo liberado em um só lugar.">39 Ferramentas Inclusas</a></li>
             <li><a href="/clonador" title="Clonador de Páginas - Copie qualquer página de vendas em segundos. Limpeza automática de pixel.">Clonador de Páginas</a></li>
-            <li><a href="/assinatura/checkout" title="Planos e Preços - Economize mais de R$ 7.000/mês. Acesso imediato a partir de R$ 99.">Planos e Preços</a></li>
+            <li><a href="/assinatura/checkout" title="Planos e Preços - Economize mais de R$ 7.000/mês. Acesso imediato por R$ 99,90/mês ou R$ 360,90/ano.">Planos e Preços</a></li>
             <li><a href="/plrs" title="Biblioteca de PLR - Produtos prontos em 7 idiomas. Baixe, edite e venda em Dólar hoje mesmo.">Biblioteca de PLR</a></li>
             <li><a href="/login" title="Área de Membros - Já é assinante? Acesse seu painel e ferramentas aqui.">Área de Membros</a></li>
             <li><a href="/courses" title="Cursos Online - Mais de 380 cursos de marketing digital, afiliados, IA e muito mais.">Cursos Online</a></li>

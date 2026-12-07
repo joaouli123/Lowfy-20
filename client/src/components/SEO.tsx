@@ -45,7 +45,7 @@ export const seoConfig = {
   },
   planos: {
     title: 'Nossos Planos | Economize com a Lowfy',
-    description: 'Economize mais de R$ 7.000/mês. Acesso imediato a partir de R$ 99. Cancele Canva, ChatGPT e dezenas de ferramentas.',
+    description: 'Economize mais de R$ 7.000/mês. Acesso imediato por R$ 99,90/mês ou R$ 360,90/ano. Cancele Canva, ChatGPT e dezenas de ferramentas.',
     canonical: 'https://lowfy.com.br/assinatura/checkout',
   },
   login: {

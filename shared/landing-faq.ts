@@ -23,7 +23,7 @@ export const FAQ_ITEMS = [
     answer: "Sim. Nossa biblioteca foi traduzida e localizada nativamente para 7 idiomas, permitindo que você ganhe em Dólar e Euro sem saber falar a língua."
   },
   {
-    question: "Após a Black Friday meu plano mudará de valor?",
+    question: "O valor da minha assinatura vai mudar?",
     answer: "Não! O valor permanecerá o mesmo sempre. Você garante o preço de R$ 99,90/mês ou R$ 360,90/ano vitaliciamente enquanto mantiver sua assinatura ativa."
   },
   {

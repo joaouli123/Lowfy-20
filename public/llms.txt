@@ -1,6 +1,6 @@
 # Lowfy
 
-> Lowfy (https://lowfy.com.br) é uma plataforma brasileira de marketing digital por assinatura. Reúne um Estúdio de IA para criar criativos, copies, narrações, vídeos e motions; uma biblioteca de PLRs (produtos com direito de revenda) em 7 idiomas; cursos online; clonador de páginas de vendas; templates, plugins e automações; e uma comunidade de empreendedores digitais. Assinatura a partir de R$ 99/mês, com 7 dias de garantia incondicional.
+> Lowfy (https://lowfy.com.br) é uma plataforma brasileira de marketing digital por assinatura. Reúne um Estúdio de IA para criar criativos, copies, narrações, vídeos e motions; uma biblioteca de PLRs (produtos com direito de revenda) em 7 idiomas; cursos online; clonador de páginas de vendas; templates, plugins e automações; e uma comunidade de empreendedores digitais. Assinatura de R$ 99,90 por mês ou R$ 360,90 por ano, com 7 dias de garantia incondicional.
 
 ## O que a Lowfy oferece
 
@@ -17,7 +17,7 @@ Empreendedores digitais, infoprodutores, afiliados, gestores de tráfego e peque
 
 ## Planos e garantia
 
-- Assinatura a partir de R$ 99 por mês.
+- Plano mensal: R$ 99,90 por mês.
 - Plano anual: R$ 360,90 por ano.
 - Garantia incondicional de 7 dias: reembolso de 100% do valor.
 - Página de assinatura: https://lowfy.com.br/assinatura/checkout

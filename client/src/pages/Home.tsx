@@ -1250,7 +1250,7 @@ const Home: React.FC = () => {
                       data-testid="button-plan-anual"
                     >
                       Anual
-                      <span className="absolute -top-2 -right-1 bg-green-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full">-50%</span>
+                      <span className="absolute -top-2 -right-1 bg-green-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full">-70%</span>
                     </button>
                   </div>
                 </div>
@@ -1270,7 +1270,7 @@ const Home: React.FC = () => {
                           <span className="text-gray-900 dark:text-white text-4xl md:text-5xl font-bold">R$</span>
                           <span className="text-6xl md:text-8xl lg:text-9xl font-black text-gray-900 dark:text-white tracking-tighter">99</span>
                           <div className="flex flex-col items-start">
-                            <span className="text-gray-900 dark:text-white text-3xl md:text-4xl font-bold">,99</span>
+                            <span className="text-gray-900 dark:text-white text-3xl md:text-4xl font-bold">,90</span>
                             <span className="text-gray-900 dark:text-white text-lg md:text-2xl font-bold uppercase">/mês</span>
                           </div>
                        </div>

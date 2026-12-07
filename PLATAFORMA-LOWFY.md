@@ -21,7 +21,7 @@ Módulos principais reunidos num único login/assinatura:
 - **Central de Suporte** (`/support`) e **Notificações** (`/notifications`).
 - **Painel de Assinatura** (`/assinatura`) — gestão do próprio plano, upgrade/downgrade, histórico de cobrança.
 
-**Modelo de negócio**: assinatura mensal (R$ 99,99) ou anual (R$ 360,90) via **Asaas** (cartão/PIX/recorrência) ou **PodPay** (PIX secundário/saques do marketplace). Acesso é controlado por `accessPlan` (`basic` = free/limitado vs. `full` = assinante pago) com gate de feature-lock nas telas premium. Garantia declarada de 7 dias com reembolso integral.
+**Modelo de negócio**: assinatura mensal (R$ 99,90) ou anual (R$ 360,90) via **Asaas** (cartão/PIX/recorrência) ou **PodPay** (PIX secundário/saques do marketplace). Acesso é controlado por `accessPlan` (`basic` = free/limitado vs. `full` = assinante pago) com gate de feature-lock nas telas premium. Garantia declarada de 7 dias com reembolso integral.
 
 **Painel administrativo** completo cobre: analytics de uso, moderação de usuários e conteúdo (PLRs/cursos/marketplace/fórum/tickets), financeiro (assinaturas, reembolsos, checkouts abandonados), gestão de afiliados e vendedores, uso de IA (custos por provedor/usuário) e campanhas de WhatsApp — ao todo 16 rotas `/admin/*`, cada uma protegida por `<AdminRoute>`.
 
@@ -577,8 +577,8 @@ Landing page pública de vendas para visitantes não autenticados. Vende assinat
 **Pricing (`#pricing`)**
 - Badge vermelho pulsante: "OFERTA DE FINAL DE ANO:"
 - Título: "Acesso Total Lowfy" / subtítulo: "A única assinatura que você precisa para viver de internet."
-- Seletor de plano (pill tabs): "Mensal" / "Anual" (badge "-50%" no botão Anual).
-- Plano Mensal: preço riscado "De R$ 997,00", badge "ECONOMIZE 90%", preço "R$ 99,99/mês", texto "Menos de R$ 3,40 por dia".
+- Seletor de plano (pill tabs): "Mensal" / "Anual" (badge "-70%" no botão Anual).
+- Plano Mensal: preço riscado "De R$ 997,00", badge "ECONOMIZE 90%", preço "R$ 99,90/mês", texto "Menos de R$ 3,40 por dia".
 - Plano Anual: preço riscado "De R$ 11.988,00", badge "ECONOMIZE 70%", preço "R$ 360,90/ano", texto "Apenas R$ 30,07 por mês (desconto de 70%)".
 - Botão CTA (dinâmico por plano): "QUERO MEU ACESSO IMEDIATO →" + subtexto "Compra segura e liberação automática" → `href="/assinatura/checkout?plan=mensal"` ou `?plan=anual` conforme aba selecionada.
 - Logos de formas de pagamento: imagem `/payments-logo.webp` (alt indica Pix, Visa, MasterCard, American Express, Elo, Hipercard, Diners).
@@ -592,7 +592,7 @@ Landing page pública de vendas para visitantes não autenticados. Vende assinat
 3. "Posso vender meus produtos no Marketplace?" → "Sim! Você pode cadastrar seus produtos e usar nossa estrutura de pagamentos. O saque é via Pix e cai na sua conta instantaneamente. Consulte a tabela de taxas e prazo de saque na plataforma."
 4. "O que vem nesses PLRs?" → "Cada PLR inclui: eBook completo, VSL (Vídeo Sales Letter), Página de Vendas, Quiz Interativo e Certificado de Conclusão. Tudo disponível em 7 idiomas diferentes para você vender globalmente."
 5. "Os PLRs realmente funcionam em outros idiomas?" → "Sim. Nossa biblioteca foi traduzida e localizada nativamente para 7 idiomas, permitindo que você ganhe em Dólar e Euro sem saber falar a língua."
-6. "Após a Black Friday meu plano mudará de valor?" → "Não! O valor permanecerá o mesmo sempre. Você garante o preço de R$ 99,90/mês ou R$ 360,90/ano vitaliciamente enquanto mantiver sua assinatura ativa." (nota: texto do FAQ cita R$ 99,90, enquanto a vitrine de preços exibe R$ 99,99 — divergência literal do código-fonte).
+6. "O valor da minha assinatura vai mudar?" → "Não! O valor permanecerá o mesmo sempre. Você garante o preço de R$ 99,90/mês ou R$ 360,90/ano vitaliciamente enquanto mantiver sua assinatura ativa." (07/12/2026: pergunta deixou de citar a Black Friday; vitrine e FAQ agora mostram os mesmos R$ 99,90 cobrados no checkout).
 7. "Como ganho XP no Fórum?" → "Você ganha XP criando tópicos (+15), respondendo (+10) e tendo respostas marcadas como 'Melhor Resposta' (+25). Suba de nível para desbloquear áreas exclusivas e benefícios especiais."
 8. "E a hospedagem dos sites que clono ou crio?" → "A hospedagem está totalmente inclusa na sua assinatura! Seus sites clonados e páginas criadas ficam hospedados nos servidores Lowfy com segurança garantida e velocidade máxima. O domínio não está incluído, mas você pode comprar a partir de R$ 2,99/ano e apontar para sua página em segundos."
 
@@ -624,11 +624,11 @@ Landing page pública de vendas para visitantes não autenticados. Vende assinat
 
 #### 6. Regras de negócio visíveis
 
-- Plano **Mensal**: de R$ 997,00 por R$ 99,99/mês ("ECONOMIZE 90%"), equivalente a "menos de R$ 3,40 por dia".
-- Plano **Anual**: de R$ 11.988,00 por R$ 360,90/ano ("ECONOMIZE 70%"), equivalente a "R$ 30,07 por mês"; badge de aba mostra "-50%".
+- Plano **Mensal**: de R$ 997,00 por R$ 99,90/mês ("ECONOMIZE 90%"), equivalente a "menos de R$ 3,40 por dia".
+- Plano **Anual**: de R$ 11.988,00 por R$ 360,90/ano ("ECONOMIZE 70%"), equivalente a "R$ 30,07 por mês"; badge de aba mostra "-70%".
 - Garantia declarada: 7 dias, reembolso integral ("RISCO ZERO... devolvemos cada centavo").
 - Cancelamento "a qualquer momento" (texto sem link funcional).
-- FAQ afirma que o preço trava vitaliciamente após a Black Friday em "R$ 99,90/mês ou R$ 360,90/ano" — nota: R$ 99,90 no FAQ diverge do valor exibido no card de preços (R$ 99,99).
+- FAQ afirma que o preço trava vitaliciamente em "R$ 99,90/mês ou R$ 360,90/ano", o mesmo valor do card de preços e do checkout (9990 centavos).
 - Programa de afiliados: 50% de comissão recorrente; "2 Indicações = Sua assinatura sai de graça"; projeções de ganho: 10 indicações → R$ 500/mês; 50 indicações (meta recomendada) → R$ 2.500/mês; 100 indicações → R$ 5.000/mês.
 - Hospedagem de páginas clonadas/criadas está inclusa na assinatura; domínio próprio não incluso, "a partir de R$ 2,99/ano" (segundo o FAQ).
 - Marketplace interno: saque via Pix, "cai na sua conta instantaneamente" (taxas e prazos remetidos à plataforma, não detalhados nesta página).
