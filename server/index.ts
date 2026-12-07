@@ -14,7 +14,7 @@ import { db } from "./db";
 import { customDomainMappings } from "@shared/schema";
 import { eq, sql } from "drizzle-orm";
 import { acquireSchedulerLeadership } from "./utils/scheduler-lock";
-import { seoRedirects, renderIndexHtml } from "./seo";
+import { seoRedirects, renderIndexHtml, hostOf } from "./seo";
 import { usageMiddleware } from "./services/usage";
 
 const app = express();
@@ -601,7 +601,7 @@ if (!isProduction) {
       if (req.path.startsWith('/api') || req.path.startsWith('/socket')) {
         return res.status(404).json({ message: 'Not found' });
       }
-      const page = renderIndexHtml(indexHtml, req.path);
+      const page = renderIndexHtml(indexHtml, req.path, hostOf(req));
       res.setHeader('Cache-Control', 'no-cache');
       res.status(page.status).type('html').send(page.html);
     });

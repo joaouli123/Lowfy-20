@@ -1453,7 +1453,7 @@ const Home: React.FC = () => {
                    <li><a href="#features" className="hover:text-[#29654f] dark:hover:text-[#4ade80] transition-colors">Ferramentas</a></li>
                    <li><a href="#cloner" className="hover:text-[#29654f] dark:hover:text-[#4ade80] transition-colors">Clonador de Páginas</a></li>
                    <li><a href="#community" className="hover:text-[#29654f] dark:hover:text-[#4ade80] transition-colors">Comunidade Black</a></li>
-                   <li><a href="#benefits" className="hover:text-[#29654f] dark:hover:text-[#4ade80] transition-colors">Benefícios</a></li>
+                   <li><a href="#por-que-lowfy" className="hover:text-[#29654f] dark:hover:text-[#4ade80] transition-colors">Benefícios</a></li>
                    <li><a href="#pricing" className="hover:text-[#29654f] dark:hover:text-[#4ade80] transition-colors">Assinar Agora</a></li>
                 </ul>
              </div>

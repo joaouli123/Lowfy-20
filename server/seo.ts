@@ -1,4 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
+import { SITE, DEFAULT_DESC, PUBLIC_PAGES, ROBOTS_INDEX, ROBOTS_NOINDEX, OG_IMAGE, normalizeSeoPath } from "@shared/seo-pages";
+import { FAQ_ITEMS } from "@shared/landing-faq";
 
 /**
  * SEO do domínio principal (lowfy.com.br). Domínios de clientes são atendidos antes
@@ -8,12 +10,15 @@ import type { Request, Response, NextFunction } from "express";
  * - HTML com título, descrição, canônica e robots certos por página, já no servidor
  *   (robôs e IAs que não executam JavaScript leem a página certa).
  * - Status 404 real para endereços que não existem (acaba com o "soft 404").
+ * - Dados estruturados (JSON-LD) só na home e só com o que está visível na página.
  */
 
-export const SITE = "https://lowfy.com.br";
+export { SITE };
 const MAIN_HOSTS = new Set(["lowfy.com.br", "www.lowfy.com.br"]);
+// Hosts onde o HTML da plataforma é servido como o site da Lowfy (produção e máquina local).
+const SITE_HOSTS = new Set([...MAIN_HOSTS, "localhost", "127.0.0.1", ""]);
 
-const hostOf = (req: Request) =>
+export const hostOf = (req: Request) =>
   String((req.headers["x-original-host"] as string) || (req.headers["x-forwarded-host"] as string) || req.hostname || "")
     .split(",")[0].trim().toLowerCase().split(":")[0];
 
@@ -22,6 +27,8 @@ function legacyTarget(path: string): string | null {
   const p = path.toLowerCase();
   if (p === "/auth" || p === "/auth/" || p === "/entrar") return "/login";
   if (p === "/home" || p === "/home/" || p === "/inicio") return "/";
+  // /index.html respondia 200 com a home inteira: página duplicada.
+  if (p === "/index.html" || p === "/index.htm") return "/";
   if (p.startsWith("/produto/") || p.startsWith("/produtos/") || p.startsWith("/loja") || p.startsWith("/categoria-produto/") || p.startsWith("/wp-")) return "/";
   return null;
 }
@@ -31,6 +38,11 @@ export function seoRedirects(req: Request, res: Response, next: NextFunction) {
   if (req.method !== "GET" && req.method !== "HEAD") return next();
   const host = hostOf(req);
   if (!MAIN_HOSTS.has(host)) return next();
+  // Pré-vendas e páginas clonadas dos usuários (/presell/:slug, /pages/:slug) são HTML
+  // de terceiros servido no domínio da Lowfy: nunca entram no Google como página da Lowfy.
+  if (req.path.startsWith("/presell/") || req.path.startsWith("/pages/")) {
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  }
   if (req.path.startsWith("/api") || req.path.startsWith("/assets/") || req.path.startsWith("/objects/") || req.path.startsWith("/socket")) return next();
 
   const qs = req.originalUrl.includes("?") ? req.originalUrl.slice(req.originalUrl.indexOf("?")) : "";
@@ -48,20 +60,6 @@ export function seoRedirects(req: Request, res: Response, next: NextFunction) {
 
 interface PageMeta { title: string; description: string; index: boolean }
 
-const DEFAULT_DESC =
-  "Plataforma de marketing digital com IA: crie criativos, copies, narrações, vídeos e motions em minutos, além de PLRs, cursos, clonador de páginas e ferramentas premium.";
-
-// Páginas públicas que devem aparecer no Google.
-const PUBLIC_PAGES: Record<string, PageMeta> = {
-  "/": { title: "Lowfy - Plataforma de Marketing Digital | PLR, IA, Ferramentas Premium", description: DEFAULT_DESC, index: true },
-  "/login": { title: "Entrar na Lowfy | Plataforma de Marketing Digital", description: "Acesse sua conta Lowfy e use o Estúdio IA, PLRs, cursos, clonador de páginas e todas as ferramentas premium de marketing digital.", index: true },
-  "/assinatura/checkout": { title: "Assine a Lowfy | Planos da Plataforma de Marketing Digital", description: "Assine a Lowfy e tenha acesso ao Estúdio IA, PLRs, cursos, clonador de páginas, templates e ferramentas premium de marketing digital.", index: true },
-  "/termos": { title: "Termos de Uso | Lowfy", description: "Termos de uso da plataforma Lowfy.", index: true },
-  "/privacidade": { title: "Política de Privacidade | Lowfy", description: "Como a Lowfy coleta, usa e protege os seus dados pessoais.", index: true },
-  "/licenca-plr": { title: "Licença de Uso dos PLRs | Lowfy", description: "Entenda os direitos de uso e revenda dos produtos PLR disponíveis na Lowfy.", index: true },
-  "/direitos-autorais": { title: "Direitos Autorais | Lowfy", description: "Política de direitos autorais e de propriedade intelectual da Lowfy.", index: true },
-};
-
 // Rotas do app (área logada, checkout, etc.): existem, mas não devem ser indexadas.
 const APP_ROUTES = [
   "/admin", "/ai-studio", "/ai-tools", "/assinatura", "/ativar-conta", "/checkout", "/clonador", "/courses", "/dashboard",
@@ -71,8 +69,9 @@ const APP_ROUTES = [
 ];
 
 export function pageMetaFor(path: string): { meta: PageMeta; status: number } {
-  const p = path.length > 1 ? path.replace(/\/+$/, "") : path;
-  if (PUBLIC_PAGES[p]) return { meta: PUBLIC_PAGES[p], status: 200 };
+  const p = normalizeSeoPath(path);
+  const pub = PUBLIC_PAGES[p];
+  if (pub) return { meta: { ...pub, index: true }, status: 200 };
   if (APP_ROUTES.some((r) => p === r || p.startsWith(`${r}/`))) {
     return { meta: { title: "Lowfy", description: DEFAULT_DESC, index: false }, status: 200 };
   }
@@ -81,25 +80,98 @@ export function pageMetaFor(path: string): { meta: PageMeta; status: number } {
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
+/**
+ * JSON-LD da home. Só fatos visíveis no site: razão social e CNPJ do rodapé, e-mail de
+ * contato do rodapé, redes sociais linkadas no rodapé e as perguntas frequentes exibidas.
+ * Sem preço (a home e o checkout mostram valores diferentes), sem nota/avaliação e sem
+ * telefone: entram só quando houver dado conferido.
+ */
+function homeJsonLd(): string {
+  const org = `${SITE}/#organization`;
+  const graph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": org,
+        name: "Lowfy",
+        legalName: "Lowfy Tecnologia Ltda.",
+        taxID: "47.394.596/0001-15",
+        url: `${SITE}/`,
+        logo: { "@type": "ImageObject", url: `${SITE}/logo-dark.webp`, width: 979, height: 282 },
+        email: "contato@lowfy.com.br",
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          email: "contato@lowfy.com.br",
+          availableLanguage: "pt-BR",
+        },
+        sameAs: [
+          "https://www.instagram.com/lowfybr/",
+          "https://www.facebook.com/p/Lowfy-61551759668769/",
+          "https://www.youtube.com/@lowfy_plrs",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE}/#website`,
+        name: "Lowfy",
+        url: `${SITE}/`,
+        inLanguage: "pt-BR",
+        publisher: { "@id": org },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${SITE}/#software`,
+        name: "Lowfy",
+        url: `${SITE}/`,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        inLanguage: "pt-BR",
+        description: DEFAULT_DESC,
+        image: OG_IMAGE,
+        publisher: { "@id": org },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE}/#faq`,
+        inLanguage: "pt-BR",
+        mainEntity: FAQ_ITEMS.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
+      },
+    ],
+  };
+  // "<" escapado: nenhum texto consegue fechar a tag <script>.
+  return `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, "\\u003c")}</script>`;
+}
+
 /** Reescreve título, descrição, canônica, Open Graph e robots do index.html para a página pedida. */
-export function renderIndexHtml(html: string, path: string): { html: string; status: number } {
+export function renderIndexHtml(html: string, path: string, host = ""): { html: string; status: number } {
   const { meta, status } = pageMetaFor(path);
-  const p = path.length > 1 ? path.replace(/\/+$/, "") : path;
-  const url = `${SITE}${p === "/" ? "/" : p}`;
+  const p = normalizeSeoPath(path);
+  const url = `${SITE}${p}`;
   const t = esc(meta.title);
   const d = esc(meta.description);
-  const robots = meta.index ? "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" : "noindex, follow";
+  const robots = meta.index ? ROBOTS_INDEX : ROBOTS_NOINDEX;
+  const jsonLd = p === "/" && meta.index && SITE_HOSTS.has(host) ? homeJsonLd() : "";
   let out = html
     .replace(/<title>[^<]*<\/title>/i, `<title>${t}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/i, `$1${d}$2`)
     .replace(/(<meta name="robots" content=")[^"]*(")/i, `$1${robots}$2`)
     .replace(/(<meta name="googlebot" content=")[^"]*(")/i, `$1${robots}$2`)
-    .replace(/(<link rel="canonical" href=")[^"]*(")/i, `$1${url}$2`)
     .replace(/(<meta property="og:url" content=")[^"]*(")/i, `$1${url}$2`)
     .replace(/(<meta property="og:title" content=")[^"]*(")/i, `$1${t}$2`)
     .replace(/(<meta property="og:description" content=")[^"]*(")/i, `$1${d}$2`)
     .replace(/(<meta name="twitter:url" content=")[^"]*(")/i, `$1${url}$2`)
     .replace(/(<meta name="twitter:title" content=")[^"]*(")/i, `$1${t}$2`)
-    .replace(/(<meta name="twitter:description" content=")[^"]*(")/i, `$1${d}$2`);
+    .replace(/(<meta name="twitter:description" content=")[^"]*(")/i, `$1${d}$2`)
+    .replace("<!-- seo:jsonld -->", jsonLd);
+  // Página noindex (app, 404) não aponta canônica: o Google recebe um sinal só.
+  out = meta.index
+    ? out.replace(/(<link rel="canonical" href=")[^"]*(")/i, `$1${url}$2`)
+    : out.replace(/[ \t]*<link rel="canonical" href="[^"]*"\s*\/?>\r?\n?/i, "");
   return { html: out, status };
 }

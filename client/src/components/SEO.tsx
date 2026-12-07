@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { useLocation } from 'wouter';
+import { SITE, OG_IMAGE, PUBLIC_PAGES, ROBOTS_INDEX, ROBOTS_NOINDEX, normalizeSeoPath } from '@shared/seo-pages';
 
 interface SEOProps {
   title?: string;
@@ -13,17 +15,17 @@ interface SEOProps {
 }
 
 const defaultMeta = {
-  title: 'Lowfy - Plataforma de Marketing Digital | PLR, IA, Ferramentas Premium',
-  description: 'Acesse milhares de PLRs, cursos online, ferramentas de IA, templates e automações. Sua plataforma completa para marketing digital e vendas online.',
+  title: PUBLIC_PAGES['/'].title,
+  description: PUBLIC_PAGES['/'].description,
   keywords: 'PLR, conteúdo digital, cursos online, ferramentas IA, marketing digital, ebooks, templates, automações',
   ogType: 'website',
-  ogImage: '/og-image.png',
+  ogImage: OG_IMAGE,
 };
 
 export const seoConfig = {
   home: {
-    title: 'Lowfy - Plataforma de Marketing Digital | PLR, IA, Ferramentas Premium',
-    description: 'Acesse milhares de PLRs, cursos online, ferramentas de IA, templates e automações. Sua plataforma completa para marketing digital e vendas online.',
+    title: PUBLIC_PAGES['/'].title,
+    description: PUBLIC_PAGES['/'].description,
     canonical: 'https://lowfy.com.br/',
   },
   ferramentas: {
@@ -108,6 +110,15 @@ export const seoConfig = {
   },
 };
 
+// og:image relativo não abre no WhatsApp/Facebook/LinkedIn: sempre URL completa.
+const absoluteUrl = (u: string) => (/^https?:\/\//i.test(u) ? u : `${SITE}${u.startsWith('/') ? '' : '/'}${u}`);
+
+/**
+ * Metatags no navegador. Segue a mesma regra do servidor (shared/seo-pages.ts):
+ * só as páginas públicas da lista são indexáveis, com título/descrição/canônica fixos;
+ * o resto (área logada, admin, 404) fica noindex e sem canônica, mesmo que a página
+ * passe título ou canonicalUrl próprios.
+ */
 export function SEO({
   title,
   description,
@@ -119,8 +130,18 @@ export function SEO({
   canonicalUrl,
   noindex = false,
 }: SEOProps) {
+  const [location] = useLocation();
+
   useEffect(() => {
-    const pageTitle = title || defaultMeta.title;
+    const path = normalizeSeoPath(window.location.pathname);
+    const publicPage = PUBLIC_PAGES[path];
+    const indexable = !!publicPage && !noindex;
+
+    const pageTitle = publicPage?.title || title || defaultMeta.title;
+    const pageDescription = publicPage?.description || description || defaultMeta.description;
+    const shareTitle = publicPage?.title || ogTitle || pageTitle;
+    const shareDescription = publicPage?.description || ogDescription || pageDescription;
+    const image = absoluteUrl(ogImage || defaultMeta.ogImage);
     document.title = pageTitle;
 
     // Update or create meta tags
@@ -138,43 +159,41 @@ export function SEO({
     };
 
     // Standard meta tags
-    updateMetaTag('description', description || defaultMeta.description);
+    updateMetaTag('description', pageDescription);
     updateMetaTag('keywords', keywords || defaultMeta.keywords);
 
     // Open Graph tags
-    updateMetaTag('og:title', ogTitle || title || defaultMeta.title, true);
-    updateMetaTag('og:description', ogDescription || description || defaultMeta.description, true);
-    updateMetaTag('og:image', ogImage || defaultMeta.ogImage, true);
+    updateMetaTag('og:title', shareTitle, true);
+    updateMetaTag('og:description', shareDescription, true);
+    updateMetaTag('og:image', image, true);
     updateMetaTag('og:type', ogType, true);
     
     // Twitter Card tags
     updateMetaTag('twitter:card', 'summary_large_image');
-    updateMetaTag('twitter:title', ogTitle || title || defaultMeta.title);
-    updateMetaTag('twitter:description', ogDescription || description || defaultMeta.description);
-    updateMetaTag('twitter:image', ogImage || defaultMeta.ogImage);
+    updateMetaTag('twitter:title', shareTitle);
+    updateMetaTag('twitter:description', shareDescription);
+    updateMetaTag('twitter:image', image);
 
-    // Canonical URL
-    if (canonicalUrl) {
-      let linkTag = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
-      
+    // Canonical URL: só em página indexável, e sempre a do domínio principal.
+    let linkTag = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (indexable) {
       if (!linkTag) {
         linkTag = document.createElement('link');
         linkTag.rel = 'canonical';
         document.head.appendChild(linkTag);
       }
-      
-      linkTag.href = canonicalUrl;
-      
-      updateMetaTag('og:url', canonicalUrl, true);
+      linkTag.href = `${SITE}${path}`;
+    } else if (linkTag) {
+      linkTag.remove();
     }
-    
+    updateMetaTag('og:url', `${SITE}${path}`, true);
+    updateMetaTag('twitter:url', `${SITE}${path}`);
+
     // Robots meta tag
-    if (noindex) {
-      updateMetaTag('robots', 'noindex, nofollow');
-    } else {
-      updateMetaTag('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
-    }
-  }, [title, description, keywords, ogTitle, ogDescription, ogImage, ogType, canonicalUrl, noindex]);
+    const robots = indexable ? ROBOTS_INDEX : ROBOTS_NOINDEX;
+    updateMetaTag('robots', robots);
+    updateMetaTag('googlebot', robots);
+  }, [location, title, description, keywords, ogTitle, ogDescription, ogImage, ogType, canonicalUrl, noindex]);
 
   return null;
 }

@@ -455,31 +455,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // ==================== SITEMAP DINÂMICO ====================
-  // Gera sitemap-products.xml dinamicamente (apenas produtos de marketplace)
-  app.get('/sitemap-products.xml', async (req, res) => {
-    try {
-      let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
-      xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
-      
-      // Apenas Marketplace Produtos dinâmicos (sem limite para rastreamento completo)
-      const productsList = await db.select().from(marketplaceProducts);
-      for (const product of productsList) {
-        xml += '  <url>\n';
-        xml += `    <loc>https://lowfy.com.br/marketplace/produto/${product.id}</loc>\n`;
-        xml += `    <lastmod>${product.updatedAt ? new Date(product.updatedAt).toISOString().split('T')[0] : new Date().toISOString().split('T')[0]}</lastmod>\n`;
-        xml += '    <changefreq>weekly</changefreq>\n';
-        xml += '    <priority>0.8</priority>\n';
-        xml += '  </url>\n';
-      }
-
-      xml += '</urlset>';
-
-      res.type('application/xml');
-      res.send(xml);
-    } catch (error) {
-      logger.error('[Sitemap Products] Error generating sitemap:', error);
-      res.status(500).send('Error generating sitemap');
-    }
+  // sitemap-products.xml desativado: os produtos do marketplace ficam na área logada (noindex).
+  // Sitemap só lista página indexável; 410 avisa o Google para descartar o arquivo antigo.
+  app.get('/sitemap-products.xml', (_req, res) => {
+    res.status(410).type('text/plain').send('Gone');
   });
 
   // Gera sitemap.xml dinamicamente com todas as páginas públicas

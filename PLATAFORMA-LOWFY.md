@@ -195,7 +195,7 @@ O arquivo `shared/schema.ts` (2230 linhas) define o esquema completo via Drizzle
 
 `server/routes.ts` (20.470 linhas) registra **cerca de 360 rotas Express** via `app.get/post/put/patch/delete`. Abaixo, agrupadas por prefixo/funcionalidade.
 
-- **Estáticos/SEO** (`/objects/:objectPath*`, `/uploads/products/:filename`, `/sitemap-products.xml`, `/sitemap.xml`) — 4 endpoints. Servem arquivos do object storage e geram sitemaps dinâmicos de produtos.
+- **Estáticos/SEO** (`/objects/:objectPath*`, `/uploads/products/:filename`, `/sitemap-products.xml`, `/sitemap.xml`) — 4 endpoints. Servem arquivos do object storage. `/sitemap.xml` real é o arquivo estático `public/sitemap.xml` (o `express.static` vem antes da rota); `/sitemap-products.xml` responde 410 (produtos do marketplace são área logada, noindex).
 - **Domínio/Cloudflare debug** (`/api/debug/cloudflare-hostnames`, `/api/domain-lookup/:domain`, `/api/cloudflare-challenge/*`, `/api/acme-challenge/*`) — 4 endpoints de diagnóstico e desafios de validação de domínio customizado (ACME/Cloudflare).
 - **`/api/auth/*`** — ~19 endpoints. Registro, ativação de conta, login com 2FA (SMS/WhatsApp/e-mail), reset/esqueci senha, verificação de telefone por OTP, logout, troca de senha, dados do usuário logado (`/user`, `/me`). Protegido por rate limiters dedicados por rota (register/login/SMS/2FA/reset).
 - **`/api/user/subscription*`** — ~9 endpoints. Consulta de assinatura e pagamentos, cancelamento/reativação, elegibilidade e solicitação de reembolso, troca de cartão/forma de pagamento.
