@@ -1,7 +1,8 @@
 
 import { useState, useEffect, memo, useRef, lazy, Suspense, startTransition, useCallback } from 'react';
-// Hero Background Image - Placeholder used after cleanup
-const moneyBg = 'https://images.unsplash.com/photo-1550565118-3a14e8d0386f?q=80&w=2070&auto=format&fit=crop';
+// Fundo do topo: fica sob uma camada preta de 80%, então qualidade 60 basta.
+// No celular pede 800 px (26 KB em AVIF) em vez de 2070 px (99 KB).
+const moneyBg = `https://images.unsplash.com/photo-1550565118-3a14e8d0386f?q=60&w=${typeof window !== 'undefined' && window.innerWidth < 768 ? 800 : 1600}&auto=format&fit=crop`;
 
 // Lazy Section - Only renders when visible in viewport
 const LazySection = memo(({ children, fallback, rootMargin = '200px' }: { 

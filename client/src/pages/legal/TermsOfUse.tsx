@@ -126,21 +126,21 @@ const TermsOfUse = () => {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">6. Limitação de Responsabilidade</h2>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">9. Limitação de Responsabilidade</h2>
               <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
                 A Lowfy não será responsável por danos indiretos, incidentais, especiais, consequentes ou punitivos resultantes do uso ou incapacidade de usar a plataforma.
               </p>
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">7. Modificações dos Termos</h2>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">10. Modificações dos Termos</h2>
               <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
                 Reservamos o direito de modificar estes Termos de Uso a qualquer momento. As alterações entram em vigor imediatamente após a publicação. Seu uso contínuo da plataforma constitui aceitação das mudanças.
               </p>
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">8. Obrigações Fiscais</h2>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">11. Obrigações Fiscais</h2>
               <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
                 Usuários que obtêm receita através da plataforma são responsáveis por:
               </p>
@@ -156,7 +156,7 @@ const TermsOfUse = () => {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">9. Contato</h2>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">12. Contato</h2>
               <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
                 Para dúvidas sobre estes Termos de Uso, entre em contato: contato@lowfy.com.br
               </p>
