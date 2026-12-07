@@ -389,7 +389,7 @@ const Home: React.FC = () => {
                 Arsenal de <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#29654f] to-[#4ade80]">Ferramentas</span>
               </h2>
               <p className="text-gray-600 dark:text-gray-400 mt-3 max-w-2xl mx-auto text-sm md:text-base">
-                Mais de 39 ferramentas premium, +250 landing pages, +150 automações N8N, pack de plugins — tudo que você precisa para criar, vender e escalar — segurança e perfis prontos.
+                Mais de 39 ferramentas premium, +300 landing pages, +150 automações N8N, pack de plugins — tudo que você precisa para criar, vender e escalar — segurança e perfis prontos.
               </p>
             </div>
 
@@ -1365,7 +1365,7 @@ const Home: React.FC = () => {
                        {[
                           { text: "+15 plugins Premium e atualizados", price: "R$4.000" },
                           { text: "+150 automações N8N", price: "R$10.000" },
-                          { text: "+250 landing pages para wordpress", price: "R$5.000" }
+                          { text: "+300 landing pages para WordPress", price: "R$5.000" }
                        ].map((bonus, i) => (
                          <li key={i} className="flex items-center gap-3">
                             <div className="w-5 h-5 rounded-full bg-[#29654f]/20 dark:bg-[#4ade80]/20 flex items-center justify-center flex-shrink-0">

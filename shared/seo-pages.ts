@@ -18,7 +18,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
   "/": { title: "Lowfy - Plataforma de Marketing Digital com IA e PLR", description: DEFAULT_DESC },
   "/login": { title: "Entrar na Lowfy | Plataforma de Marketing Digital", description: "Acesse sua conta Lowfy e use o Estúdio IA, PLRs, cursos, clonador de páginas e todas as ferramentas premium de marketing digital." },
   "/assinatura/checkout": { title: "Assine a Lowfy | Planos da Plataforma de Marketing Digital", description: "Assine a Lowfy e tenha acesso ao Estúdio IA, PLRs, cursos, clonador de páginas, templates e ferramentas premium de marketing digital." },
-  "/termos": { title: "Termos de Uso | Lowfy", description: "Termos de uso da Lowfy: acesso à plataforma, assinatura e pagamentos, marketplace e comissões, programa de afiliados, uso aceitável e cancelamento." },
+  "/termos": { title: "Termos de Uso | Lowfy", description: "Termos de uso da Lowfy: assinatura e pagamentos, garantia de 7 dias com reembolso de 100%, marketplace e comissões, afiliados, uso aceitável e cancelamento." },
   "/privacidade": { title: "Política de Privacidade | Lowfy", description: "Política de privacidade da Lowfy: que dados coletamos, como usamos e protegemos, cookies, LGPD e como pedir acesso, correção ou exclusão dos seus dados." },
   "/licenca-plr": { title: "Licença de Uso dos PLRs | Lowfy", description: "Licença dos PLRs da Lowfy: o que você pode e o que não pode fazer com os produtos, revenda em marketplace, garantias e responsabilidades de quem usa." },
   "/direitos-autorais": { title: "Direitos Autorais | Lowfy", description: "Direitos autorais na Lowfy: propriedade intelectual, restrições de uso, garantias sobre PLR, Lei 9.610/98 e como denunciar uma violação de conteúdo." },

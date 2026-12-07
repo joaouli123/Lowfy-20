@@ -29,7 +29,7 @@ const TermsOfUse = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
             <h1 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white mb-4">Termos de Uso</h1>
-            <p className="text-gray-600 dark:text-gray-400 text-lg">Última atualização: Novembro 2024</p>
+            <p className="text-gray-600 dark:text-gray-400 text-lg">Última atualização: 7 de dezembro de 2026</p>
           </div>
 
           <div className="prose dark:prose-invert max-w-none">
@@ -55,9 +55,21 @@ const TermsOfUse = () => {
               <ul className="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-2">
                 <li>Os pagamentos são processados via PIX ou cartão de crédito através de nossos parceiros Podpay e Asaas</li>
                 <li>A assinatura renova automaticamente até o cancelamento</li>
-                <li>Não oferecemos reembolso após confirmação do pagamento, exceto em casos de falha técnica da plataforma</li>
                 <li>Você deve ativar sua conta em até 7 dias após o pagamento</li>
-                <li>O cancelamento pode ser feito a qualquer momento, mas não gera reembolso proporcional</li>
+                <li>O cancelamento pode ser feito a qualquer momento e impede as próximas cobranças</li>
+              </ul>
+
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mt-6 mb-3">Garantia de 7 dias</h3>
+              <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+                Na primeira assinatura, mensal ou anual, você pode pedir o reembolso de 100% do valor pago em até 7 dias corridos após a confirmação do pagamento, sem precisar dizer o motivo, como prevê o art. 49 do Código de Defesa do Consumidor.
+              </p>
+              <ul className="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-2">
+                <li>Como pedir: cancele a assinatura e clique em "Solicitar Reembolso" na página Assinatura do seu painel</li>
+                <li>Cartão de crédito: o estorno é feito no mesmo cartão e pode aparecer em até 2 faturas</li>
+                <li>PIX: a devolução é feita pela nossa equipe em até 5 dias úteis</li>
+                <li>Com o reembolso, o acesso aos recursos da assinatura termina na hora</li>
+                <li>Depois dos 7 dias e nas renovações não há reembolso proporcional; o acesso continua até o fim do período já pago</li>
+                <li>Fora desse prazo, só há reembolso em caso de falha técnica da plataforma que impeça o uso do serviço</li>
               </ul>
             </section>
 
@@ -118,8 +130,8 @@ const TermsOfUse = () => {
               </p>
               <ul className="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-2">
                 <li>Pode ser feito a qualquer momento pelo painel do usuário</li>
-                <li>Não gera reembolso de valores já pagos</li>
-                <li>Acesso permanece até o fim do período contratado</li>
+                <li>Depois da garantia de 7 dias (item 3), não gera reembolso de valores já pagos</li>
+                <li>Acesso permanece até o fim do período contratado, exceto quando há reembolso</li>
                 <li>A Lowfy reserva o direito de suspender contas que violem estes termos</li>
                 <li>Suspensão por violação não gera direito a reembolso</li>
               </ul>

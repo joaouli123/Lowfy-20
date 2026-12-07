@@ -16,7 +16,7 @@ export function BentoFeatures() {
     },
     {
       title: "Templates Prontos Que Transformam Seu Site em Máquina de Vendas",
-      desc: "Acesse mais de 250 landing pages, sites e templates profissionais para WordPress e Elementor. Designs prontos para negócios, produtos e serviços — basta editar e publicar.",
+      desc: "Acesse mais de 300 landing pages, sites e templates profissionais para WordPress e Elementor. Designs prontos para negócios, produtos e serviços — basta editar e publicar.",
       image: "/templates-collection.webp",
       span: "",
     },

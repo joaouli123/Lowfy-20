@@ -8,7 +8,7 @@
 - **PLRs**: produtos digitais prontos (e-books, cursos, templates) em português, inglês, espanhol, francês, árabe, chinês e hindi, que o assinante pode editar e vender com os direitos inclusos.
 - **Cursos online**: mais de 380 cursos em português sobre marketing digital, afiliados, IA, Facebook Ads e Google Ads.
 - **Clonador de páginas**: copia páginas de vendas, remove pixels de rastreamento de terceiros e publica em domínio próprio com SSL.
-- **Ferramentas premium**: 39 ferramentas de marketing incluídas na assinatura (criação de páginas, quiz interativo, templates, plugins WordPress, modelos de automação N8N).
+- **Ferramentas premium**: 39 ferramentas de marketing incluídas na assinatura (criação de páginas, quiz interativo, mais de 300 kits de landing pages para WordPress e Elementor, 18 plugins WordPress e 153 modelos de automação N8N).
 - **Marketplace e comunidade**: compra e venda de produtos digitais entre membros, fórum e timeline.
 
 ## Para quem é
@@ -19,7 +19,7 @@ Empreendedores digitais, infoprodutores, afiliados, gestores de tráfego e peque
 
 - Plano mensal: R$ 99,90 por mês.
 - Plano anual: R$ 360,90 por ano.
-- Garantia incondicional de 7 dias: reembolso de 100% do valor.
+- Garantia incondicional de 7 dias: reembolso de 100% do valor da primeira assinatura, pedido na página Assinatura do painel. Regras completas: https://lowfy.com.br/termos
 - Página de assinatura: https://lowfy.com.br/assinatura/checkout
 
 ## Links

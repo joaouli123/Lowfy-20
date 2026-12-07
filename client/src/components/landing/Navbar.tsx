@@ -19,7 +19,7 @@ const Navbar: React.FC<NavbarProps> = ({ toggleTheme, isDark }) => {
       items: [
         { label: 'Arsenal de Ferramentas', href: '#features', desc: '+39 ferramentas premium' },
         { label: 'Pack de Plugins', href: '#bonus', desc: 'Plugins WordPress inclusos' },
-        { label: '+250 Landing Pages', href: '#bonus', desc: 'Modelos prontos' },
+        { label: '+300 Landing Pages', href: '#bonus', desc: 'Modelos prontos' },
         { label: '+150 N8N Automações', href: '#bonus', desc: 'Automações inteligentes' },
         { label: 'Criador de Site', href: '#cloner', desc: 'Crie sites profissionais' },
         { label: 'Clonador de Páginas', href: '#cloner', desc: 'Clone qualquer página' },

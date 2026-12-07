@@ -12,7 +12,7 @@ Módulos principais reunidos num único login/assinatura:
 - **Quiz Builder** (`/quiz-builder`, `/quiz-interativo`) — construtor de funil/quiz interativo por drag-and-drop (estilo Interact/Involve.me), com lógica condicional, pontuação e player público hospedado em domínio próprio ou subdomínio Lowfy (`/q/:slug`).
 - **Clonador de Páginas** (`/clonador`) — importa uma URL concorrente, limpa scripts/pixels de terceiros, permite edição visual (editor tipo Monaco) e republica com domínio próprio.
 - **Criador de Páginas de Pré-venda** (`/presell-builder`) — page builder por blocos (texto, imagem, timer, prova social, CTA) para Pre-Sells, VSLs e páginas de obrigado.
-- **Catálogo de Recursos** (`/plrs`, `/templates`, `/plugins`, `/services`, `/courses`) — biblioteca de PLRs (Private Label Rights) multilíngue (7 idiomas), templates de landing page, plugins WordPress, serviços white-label e mais de 350 cursos.
+- **Catálogo de Recursos** (`/plrs`, `/templates`, `/plugins`, `/services`, `/courses`) — biblioteca de PLRs (Private Label Rights) multilíngue (7 idiomas), templates de landing page, plugins WordPress, serviços white-label e mais de 380 cursos.
 - **Marketplace interno** (`/marketplace/*`) — compra e venda de produtos digitais entre usuários da própria plataforma, com carrinho, checkout (PIX/cartão), painel do vendedor, saldo "disponível" vs. "a liberar" (hold de 8 dias) e saque via PIX.
 - **Comunidade** — Fórum de discussão (`/forum`) + Timeline social estilo feed (`/`, `/timeline`) com posts, curtidas, comentários — tudo gamificado com XP, níveis, badges e metas semanais.
 - **Programa de Indicação/Afiliados** (`/indicacoes`) — comissão recorrente de 50% sobre assinaturas indicadas, com saldo e liberação em 8 dias.
@@ -396,7 +396,7 @@ Duas camadas cooperam:
 
 **2. `SubscriptionExpiredModal` (`client/src/components/SubscriptionExpiredModal.tsx`)**
 - Modal customizado (não usa `Dialog` do design system) posicionado para respeitar a largura da sidebar (`left: sidebarWidth`), com overlay escuro/blur.
-- Conteúdo: ícone `Lock` em círculo vermelho; título "Sua assinatura expirou"; badge de "Expirada há N dia(s)" se `daysExpired > 0`; texto de renovação citando "R$ 99,90/mês"; lista de benefícios (✓ +39 Ferramentas de IA Premium, ✓ Criador e Clonador de Páginas, ✓ +350 Cursos Exclusivos, ✓ PLRs Globais em 7 idiomas, ✓ E muito mais...); aviso extra em vermelho se `daysExpired >= 10` ("Suas páginas serão excluídas em breve. Renove agora!"); botão fechar (`X`) no canto.
+- Conteúdo: ícone `Lock` em círculo vermelho; título "Sua assinatura expirou"; badge de "Expirada há N dia(s)" se `daysExpired > 0`; texto de renovação citando "R$ 99,90/mês"; lista de benefícios (✓ +39 Ferramentas de IA Premium, ✓ Criador e Clonador de Páginas, ✓ +380 Cursos Exclusivos, ✓ PLRs Globais em 7 idiomas, ✓ E muito mais...); aviso extra em vermelho se `daysExpired >= 10` ("Suas páginas serão excluídas em breve. Renove agora!"); botão fechar (`X`) no canto.
 - Botões: **"Renovar Agora"** (`CreditCard`, verde) → fecha modal e navega para `/assinatura/checkout?plan=mensal`; **"Voltar para Timeline"** → fecha modal e navega para `/timeline`.
 - Também é disparado globalmente pelo `SubscriptionContext` (`showExpiredModal`/`handleSubscriptionError`) quando uma chamada de API lança `SubscriptionExpiredError` (ver `lib/queryClient`), independente da rota — fechado automaticamente se a rota atual virar freemium (`isFreemiumRoute`).
 
@@ -450,7 +450,7 @@ Duas camadas cooperam:
 
 #### 2. Objetivo
 
-Landing page pública de vendas para visitantes não autenticados. Vende assinatura única da "Lowfy" — um pacote "tudo em um" que substitui dezenas de ferramentas pagas de marketing digital (IA, design, SEO, mineração de anúncios), acrescido de um clonador/criador de páginas, biblioteca de PLR multilíngue, +350 cursos, marketplace interno, comunidade/fórum gamificado e programa de afiliados com comissão recorrente de 50%. A proposta central, no hero: **"O Marketing Digital Ficou Covarde."** — construir, lançar e escalar no mesmo dia, "economizando mais de R$ 7.000/mês".
+Landing page pública de vendas para visitantes não autenticados. Vende assinatura única da "Lowfy" — um pacote "tudo em um" que substitui dezenas de ferramentas pagas de marketing digital (IA, design, SEO, mineração de anúncios), acrescido de um clonador/criador de páginas, biblioteca de PLR multilíngue, +380 cursos, marketplace interno, comunidade/fórum gamificado e programa de afiliados com comissão recorrente de 50%. A proposta central, no hero: **"O Marketing Digital Ficou Covarde."** — construir, lançar e escalar no mesmo dia, "economizando mais de R$ 7.000/mês".
 
 #### 3. Layout geral (ordem das seções)
 
@@ -477,7 +477,7 @@ Landing page pública de vendas para visitantes não autenticados. Vende assinat
 **Navbar (`Navbar.tsx`)**
 - Logo "Lowfy" (`/logo-dark.webp`, alterna claro/escuro).
 - Link direto "Início" (`href="#"`).
-- Dropdown "Ferramentas" (hover no desktop, acordeão no mobile) com itens: Arsenal de Ferramentas (`#features`, "+39 ferramentas premium"), Pack de Plugins (`#bonus`, "Plugins WordPress inclusos"), +250 Landing Pages (`#bonus`, "Modelos prontos"), +150 N8N Automações (`#bonus`, "Automações inteligentes"), Criador de Site (`#cloner`, "Crie sites profissionais"), Clonador de Páginas (`#cloner`, "Clone qualquer página"), Quiz Interativo (`#quiz`, "Engajamento viral"), PLR Global (`#plr`, "Ganhe em dólar com PLRs"), Academy (`#academy`, "+350 cursos disponíveis").
+- Dropdown "Ferramentas" (hover no desktop, acordeão no mobile) com itens: Arsenal de Ferramentas (`#features`, "+39 ferramentas premium"), Pack de Plugins (`#bonus`, "Plugins WordPress inclusos"), +300 Landing Pages (`#bonus`, "Modelos prontos"), +150 N8N Automações (`#bonus`, "Automações inteligentes"), Criador de Site (`#cloner`, "Crie sites profissionais"), Clonador de Páginas (`#cloner`, "Clone qualquer página"), Quiz Interativo (`#quiz`, "Engajamento viral"), PLR Global (`#plr`, "Ganhe em dólar com PLRs"), Academy (`#academy`, "+380 cursos disponíveis").
 - Dropdown "Comunidade" com itens: Comunidade Black (`#community`, "Networking exclusivo"), Marketplace (`#marketplace`, "Venda seus produtos"), Afiliado (`#afiliado`, "Lucre 50% recorrente").
 - Links diretos: "Depoimentos" (`#testimonials`), "Preço" (`#pricing`), "FAQ" (`#faq`).
 - Botão de alternância de tema claro/escuro (ícone Sol/Lua).
@@ -488,12 +488,12 @@ Landing page pública de vendas para visitantes não autenticados. Vende assinat
 **Hero Section**
 - Badge vermelho: "OFERTA DE FINAL DE ANO" (com ponto pulsante).
 - H1: "O Marketing Digital" / "Ficou Covarde." (gradiente verde no segundo trecho).
-- Subheadline: "+39 Ferramentas de IA Premium, Criador e Clonador de Páginas, IA, templates e plugins, +350 Cursos e Automação Total." seguido de "Economize mais de R$ 7.000/mês" e "Construa, lance e escale no mesmo dia."
+- Subheadline: "+39 Ferramentas de IA Premium, Criador e Clonador de Páginas, IA, templates e plugins, +380 Cursos e Automação Total." seguido de "Economize mais de R$ 7.000/mês" e "Construa, lance e escale no mesmo dia."
 - Botão primário: "Desbloquear Meu Acesso Agora" + ícone Rocket → `href="#pricing"`.
 - Botão secundário: "Ver Tudo Por Dentro" + ícone Play (sem `href`/ação definida no código, é um `<button>` decorativo).
 - Texto de urgência: "Garanta seu acesso exclusivo antes que a oferta acabe!" (ícone Zap).
 - Fundo: imagem de banco de imagens do Unsplash (`moneyBg`, placeholder pós-limpeza do código) com overlay escuro e grade sutil decorativa.
-- Bloco de estatísticas (`STATS`): "R$ 7k+ / Economia Mensal", "39+ / Ferramentas", "350+ / Cursos", "+500 / Membros Ativos".
+- Bloco de estatísticas (`STATS`): "R$ 7k+ / Economia Mensal", "39+ / Ferramentas", "380+ / Cursos", "+500 / Membros Ativos".
 
 **InfiniteCarousel** — faixa horizontal contínua (auto-scroll CSS) com logos de ferramentas parceiras/mercado (ChatGPT-4, Midjourney, SemRush, Canva Pro, CapCut, HeyGen, Sora, SpyHero, PipiAds, Envato, Elementor, SimilarWeb, Adspower, Grok AI, Runway, Gamma, Leonardo AI, BigSpy, Social Peta, AdsParo, SeaArt, You.com); no mobile exibe só os 8 primeiros. Logos ficam em preto/branco conforme o tema.
 
@@ -506,7 +506,7 @@ Landing page pública de vendas para visitantes não autenticados. Vende assinat
   4. Globe — "Internacional" — "Venda seus produtos em Dólar, Euro, Peso, Franco e outras moedas com PLRs globalmente testados e traduzidos para diversos mercados." (ocupa 2 colunas)
 
 **Arsenal de Ferramentas (`#features`)**
-- Título: "Arsenal de **Ferramentas**" / subtítulo: "Mais de 39 ferramentas premium, +250 landing pages, +150 automações N8N, pack de plugins — tudo que você precisa para criar, vender e escalar — segurança e perfis prontos."
+- Título: "Arsenal de **Ferramentas**" / subtítulo: "Mais de 39 ferramentas premium, +300 landing pages, +150 automações N8N, pack de plugins — tudo que você precisa para criar, vender e escalar — segurança e perfis prontos."
 - Abas de categoria (`AI_TOOL_CATEGORIES`, botão ativo em verde):
   - "Inteligência Artificial (15)" — 15 ferramentas: ChatGPT-5 (US$ 20, "Modelo de Linguagem Avançado"), Sora AI (US$ 99, "Geração de Vídeo Realista"), Leonardo AI (US$ 12, "Geração de Arte Digital"), Hey Gen (US$ 24, "Avatares Falantes para VSL"), Midjourney (US$ 10, "Imagens Artísticas de Alta Qualidade"), Runway (US$ 15, "Edição de Vídeo com IA"), Copilot Pro (US$ 20, "Assistente Microsoft Integrado"), Perplexity AI (US$ 20, "Motor de Busca Inteligente"), Gamma App (US$ 15, "Slides e Apresentações Automáticas"), SeaArt (US$ 99, "Arte Anime e Ilustração"), Ideogram (US$ 99, "Textos em Imagens Perfeitos"), Grok AI (US$ 16, "IA do X/Twitter em Tempo Real"), Synthesia (US$ 30, "Vídeos com Avatares AI"), You.com (US$ 15, "Buscador com Chat AI"), Flaticon (US$ 10, "Ícones e Stickers Vetoriais").
   - "Design & Edição (6)" — 5 ferramentas listadas no array (rótulo do título diz "6" mas o array tem 5 itens): Canva Pro (R$ 34, "Design Gráfico (4 Links)"), CapCut Pro (R$ 40, "Editor de Vídeo Completo"), Envato Elements (US$ 16, "Downloads Ilimitados"), Freepik Premium (R$ 60, "Vetores e PSDs"), Remini Pro (R$ 30, "Restauração de Fotos IA").
@@ -524,7 +524,7 @@ Landing page pública de vendas para visitantes não autenticados. Vende assinat
 **Lowfy Academy (`#academy`)**
 - Badge: "LOWFY ACADEMY".
 - Título: A "**Netflix**" do Digital.
-- Subtítulo: "Acesso a mais de 350 cursos do mercado, com conteúdo exclusivo dos maiores players do marketing digital."
+- Subtítulo: "Acesso a mais de 380 cursos do mercado, com conteúdo exclusivo dos maiores players do marketing digital."
 - Carrossel (`UiCarousel`) de categorias de curso (`COURSE_CATEGORIES`), cada card com imagem de fundo, ícone, nome e contagem, e call-to-action "Assistir Trilha →": Tráfego Pago (45 Cursos), Copywriting (32 Cursos), Dropshipping (28 Cursos), Marketing Viral (15 Cursos), Automação & IA (50 Cursos), Design & VSL (40 Cursos).
 
 **Quiz Interativo (`#quiz`)**
@@ -554,7 +554,7 @@ Landing page pública de vendas para visitantes não autenticados. Vende assinat
 - 3 cards com imagem + título + descrição:
   1. "O Arsenal Premium Que Todo Site Profissional Precisa" — "Acesse mais de 17 plugins premium atualizados Elementor Pro, JetEngine, WP Rocket, Smush Pro e muito mais. Tudo o que seu WordPress precisa para ficar rápido, poderoso e ilimitado." (imagem `/wordpress-arsenal.webp`)
   2. "Automatize Tudo com N8N e Escale Sem Limites" — "153 templates prontos de automação para N8N. Organize e-mails, integre Telegram, automatize WordPress e conecte tudo o que importa instantaneamente." (imagem `/n8n-automation.webp`)
-  3. "Templates Prontos Que Transformam Seu Site em Máquina de Vendas" — "Acesse mais de 250 landing pages, sites e templates profissionais para WordPress e Elementor. Designs prontos para negócios, produtos e serviços — basta editar e publicar." (imagem `/templates-collection.webp`)
+  3. "Templates Prontos Que Transformam Seu Site em Máquina de Vendas" — "Acesse mais de 300 landing pages, sites e templates profissionais para WordPress e Elementor. Designs prontos para negócios, produtos e serviços — basta editar e publicar." (imagem `/templates-collection.webp`)
 - Rodapé da seção: "Tudo isso incluso, sem custos adicionais — porque a Lowfy foi criada para você competir como os **grandes players**."
 
 **Marketplace (`#marketplace`)**
@@ -582,12 +582,12 @@ Landing page pública de vendas para visitantes não autenticados. Vende assinat
 - Plano Anual: preço riscado "De R$ 11.988,00", badge "ECONOMIZE 70%", preço "R$ 360,90/ano", texto "Apenas R$ 30,07 por mês (desconto de 70%)".
 - Botão CTA (dinâmico por plano): "QUERO MEU ACESSO IMEDIATO →" + subtexto "Compra segura e liberação automática" → `href="/assinatura/checkout?plan=mensal"` ou `?plan=anual` conforme aba selecionada.
 - Logos de formas de pagamento: imagem `/payments-logo.webp` (alt indica Pix, Visa, MasterCard, American Express, Elo, Hipercard, Diners).
-- Lista "O QUE VOCÊ VAI RECEBER:" (com preço de referência riscado quando aplicável): "+39 Ferramentas Premium (IA, Design e SEO)" (R$8.000), "Biblioteca de PLR estruturados em 7 idiomas (Baixe e Venda)", "Clonador de Páginas" (R$99,90), "Criador de Páginas" (R$99,90), "Quiz interativo" (R$99,90), "+350 Cursos dos maiores players do mundo" (R$50.000), "Marketplace: Venda seus produtos dentro da plataforma Lowfy", "Fórum de Networking VIP", "Atualizações e novos recursos sem custos".
-- Bloco "+ BONUS EXCLUSIVOS" (`id="bonus"`): "+15 plugins Premium e atualizados" (R$4.000), "+150 automações N8N" (R$10.000), "+250 landing pages para wordpress" (R$5.000).
+- Lista "O QUE VOCÊ VAI RECEBER:" (com preço de referência riscado quando aplicável): "+39 Ferramentas Premium (IA, Design e SEO)" (R$8.000), "Biblioteca de PLR estruturados em 7 idiomas (Baixe e Venda)", "Clonador de Páginas" (R$99,90), "Criador de Páginas" (R$99,90), "Quiz interativo" (R$99,90), "+380 Cursos dos maiores players do mundo" (R$50.000), "Marketplace: Venda seus produtos dentro da plataforma Lowfy", "Fórum de Networking VIP", "Atualizações e novos recursos sem custos".
+- Bloco "+ BONUS EXCLUSIVOS" (`id="bonus"`): "+15 plugins Premium e atualizados" (R$4.000), "+150 automações N8N" (R$10.000), "+300 landing pages para WordPress" (R$5.000).
 - Selo de garantia: "**RISCO ZERO:** Entre, use as ferramentas e baixe os PLRs. Se em 7 dias não gostar, devolvemos cada centavo." + texto secundário "Cancele a qualquer momento" (sem link/ação associada no código).
 
 **FAQ (`#faq`, `FAQ_ITEMS`, acordeão)**
-1. "O que está incluso na assinatura?" → "Absolutamente tudo: 39 Ferramentas Premium, 350+ Cursos dos maiores players do mundo, Plugins WordPress, Clonador de Páginas, Criador de Páginas, Sistema de PLRs Globais, Quiz Interativo, Marketplace, Fórum Secreto e muito mais. Sem upsells ou taxas ocultas."
+1. "O que está incluso na assinatura?" → "Absolutamente tudo: 39 Ferramentas Premium, 380+ Cursos dos maiores players do mundo, Plugins WordPress, Clonador de Páginas, Criador de Páginas, Sistema de PLRs Globais, Quiz Interativo, Marketplace, Fórum Secreto e muito mais. Sem upsells ou taxas ocultas."
 2. "Como acesso as 39 ferramentas?" → "Dentro da Lowfy você encontrará as instruções completas e um vídeo explicativo. Geralmente os acessos funcionam via AdsPower (com perfis compartilhados) ou via login e senha direto em cada ferramenta."
 3. "Posso vender meus produtos no Marketplace?" → "Sim! Você pode cadastrar seus produtos e usar nossa estrutura de pagamentos. O saque é via Pix e cai na sua conta instantaneamente. Consulte a tabela de taxas e prazo de saque na plataforma."
 4. "O que vem nesses PLRs?" → "Cada PLR inclui: eBook completo, VSL (Vídeo Sales Letter), Página de Vendas, Quiz Interativo e Certificado de Conclusão. Tudo disponível em 7 idiomas diferentes para você vender globalmente."
@@ -2877,7 +2877,7 @@ Confirmado: a página é inteiramente estática/mockada — não há chamadas a 
   - **Skeleton de carregamento** (`isLoading`): título+subtítulo skeleton, 2 cards com linhas skeleton, 1 card grande skeleton (histórico).
   - **Estado "sem assinatura"** (`!subscription`):
     - Se `user.subscriptionStatus === 'none'`: seção "Escolha seu plano" com 2 `Card`:
-      - **Card Plano Mensal**: título "Plano Mensal", descrição "Compromisso mínimo, máxima flexibilidade", preço **R$ 99,90/mês**, texto "Renovação automática. Cancele a qualquer hora.", lista de 6 features (`+39 Ferramentas de IA Premium`, `Criador e Clonador de Páginas`, `+350 Cursos Exclusivos`, `PLRs Globais em 7 idiomas`, `Automações com N8n`, `Suporte prioritário`), botão "Começar agora" (`data-testid=button-subscribe-monthly`) → `/assinatura/checkout?plan=mensal`.
+      - **Card Plano Mensal**: título "Plano Mensal", descrição "Compromisso mínimo, máxima flexibilidade", preço **R$ 99,90/mês**, texto "Renovação automática. Cancele a qualquer hora.", lista de 6 features (`+39 Ferramentas de IA Premium`, `Criador e Clonador de Páginas`, `+380 Cursos Exclusivos`, `PLRs Globais em 7 idiomas`, `Automações com N8n`, `Suporte prioritário`), botão "Começar agora" (`data-testid=button-subscribe-monthly`) → `/assinatura/checkout?plan=mensal`.
       - **Card Plano Anual** (destacado com borda verde e badge "Melhor valor"): preço **R$ 360,90/ano**, subtexto "Apenas R$ 30,08/mês (economize R$ 83,88)", descrição "Economize + de 70% comparado ao mensal", mesma lista de 6 features, botão "Começar agora" (`button-subscribe-annual`) → `/assinatura/checkout?plan=anual`.
       - 3 "trust badges": Pagamento Seguro (SSL), Cancele a qualquer momento (sem taxas ocultas), Acesso imediato (após confirmação).
     - Se `subscriptionStatus !== 'none'` (ex: cancelada/expirada sem registro local): card tracejado com ícone de cartão, título "Nenhuma assinatura ativa", texto explicativo, botão "Assinar Agora" (`button-subscribe`) → `/assinatura/checkout`.
@@ -2946,7 +2946,7 @@ Confirmado: a página é inteiramente estática/mockada — não há chamadas a 
 - **Inventário completo de UI**:
   - **Header**: botão "Voltar" (`button-back-home`, ícone seta) → `setLocation("/")`; indicador "Pagamento seguro" com ícone de cadeado.
   - **Timer**: "Finalize em {mm:ss}" contando de 15:00 (900s) para baixo, texto em vermelho (`text-red-700`), não bloqueia a ação ao chegar a zero (apenas visual).
-  - **Resumo do Pedido** (mobile, no topo; desktop, sidebar sticky): logo Lowfy, nome do plano (`text-plan-name`), descrição, badge de economia (se cupom aplicado) `savings`, linha "Total" com preço + período (`text-total`); no desktop inclui também lista "O que está incluso": Acesso completo à plataforma, +39 Ferramentas de IA Premium, +350 Cursos exclusivos, Criador e Clonador de Páginas, Suporte prioritário, e muito mais...
+  - **Resumo do Pedido** (mobile, no topo; desktop, sidebar sticky): logo Lowfy, nome do plano (`text-plan-name`), descrição, badge de economia (se cupom aplicado) `savings`, linha "Total" com preço + período (`text-total`); no desktop inclui também lista "O que está incluso": Acesso completo à plataforma, +39 Ferramentas de IA Premium, +380 Cursos exclusivos, Criador e Clonador de Páginas, Suporte prioritário, e muito mais...
   - **Seção Dados Pessoais** (grid 2 colunas): campos com ícone à esquerda —
     - Nome completo (`input-name`, texto, desabilitado se usuário logado).
     - Email (`input-email`, tipo email, desabilitado se logado).

@@ -10,13 +10,13 @@ const TEMPLATE_COLLECTIONS = [
     id: 'premium',
     name: '+100 templates kits elementor (premium)',
     description: 'Coleção premium de templates Elementor',
-    url: 'https://drive.google.com/drive/folders/1a3bztWWiTVUmi0-I9RqeJXsqy-CIzR2k?usp=sharing'
+    url: 'https://drive.google.com/drive/folders/1Eed9deDuhAGRLiydFO5kbKICTtQh50fY?usp=sharing'
   },
   {
     id: 'diversos',
     name: '+200 templates kits elementor (diversos)',
     description: 'Coleção diversificada de templates Elementor',
-    url: 'https://drive.google.com/drive/folders/1a3bztWWiTVUmi0-I9RqeJXsqy-CIzR2k?usp=sharing'
+    url: 'https://drive.google.com/drive/folders/1ii8kQ1NdzYrNdIEVX-FCNYnZLv-xfTFR?usp=sharing'
   }
 ];
 
