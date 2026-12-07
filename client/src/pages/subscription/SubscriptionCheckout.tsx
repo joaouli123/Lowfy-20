@@ -788,7 +788,7 @@ export default function SubscriptionCheckout() {
                         {[
                           "Acesso completo à plataforma",
                           "+39 Ferramentas de IA Premium",
-                          "+350 Cursos exclusivos",
+                          "+380 Cursos exclusivos",
                           "Criador e Clonador de Páginas",
                           "Suporte prioritário",
                           "e muito mais..."
@@ -813,7 +813,7 @@ export default function SubscriptionCheckout() {
                       {[
                         "Acesso completo à plataforma",
                         "+39 Ferramentas de IA Premium",
-                        "+350 Cursos exclusivos",
+                        "+380 Cursos exclusivos",
                         "Criador e Clonador de Páginas",
                         "Suporte prioritário",
                         "e muito mais..."

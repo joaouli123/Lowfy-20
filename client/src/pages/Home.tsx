@@ -316,7 +316,7 @@ const Home: React.FC = () => {
           </h1>
           
           <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-gray-600 dark:text-gray-400 leading-relaxed">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#29654f] to-[#4ade80] font-bold">+39 Ferramentas de IA Premium, Criador e Clonador de Páginas, IA, templates e plugins, +350 Cursos e Automação Total.</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#29654f] to-[#4ade80] font-bold">+39 Ferramentas de IA Premium, Criador e Clonador de Páginas, IA, templates e plugins, +380 Cursos e Automação Total.</span>
             <br/><br/>
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#29654f] to-[#4ade80] font-bold text-xl">Economize mais de R$ 7.000/mês</span><br/>
             Construa, lance e escale no mesmo dia.
@@ -543,7 +543,7 @@ const Home: React.FC = () => {
                     LOWFY ACADEMY
                  </div>
                  <h2 className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white mb-3">A "<span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-500">Netflix</span>" do Digital</h2>
-                 <p className="text-gray-600 dark:text-gray-400 text-sm md:text-base">Acesso a mais de 350 cursos do mercado, com conteúdo exclusivo dos maiores players do marketing digital.</p>
+                 <p className="text-gray-600 dark:text-gray-400 text-sm md:text-base">Acesso a mais de 380 cursos do mercado, com conteúdo exclusivo dos maiores players do marketing digital.</p>
               </div>
 
               <Suspense fallback={<SectionLoader />}>
@@ -1339,7 +1339,7 @@ const Home: React.FC = () => {
                        { text: "Clonador de Páginas", price: "R$99,90" },
                        { text: "Criador de Páginas", price: "R$99,90" },
                        { text: "Quiz interativo", price: "R$99,90" },
-                       { text: "+350 Cursos dos maiores players do mundo", price: "R$50.000" },
+                       { text: "+380 Cursos dos maiores players do mundo", price: "R$50.000" },
                        { text: "Marketplace: Venda seus produtos dentro da plataforma Lowfy", price: null },
                        { text: "Fórum de Networking VIP", price: null },
                        { text: "Atualizações e novos recursos sem custos", price: null }

@@ -4,7 +4,7 @@
 export const FAQ_ITEMS = [
   {
     question: "O que está incluso na assinatura?",
-    answer: "Absolutamente tudo: 39 Ferramentas Premium, 350+ Cursos dos maiores players do mundo, Plugins WordPress, Clonador de Páginas, Criador de Páginas, Sistema de PLRs Globais, Quiz Interativo, Marketplace, Fórum Secreto e muito mais. Sem upsells ou taxas ocultas."
+    answer: "Absolutamente tudo: 39 Ferramentas Premium, 380+ Cursos dos maiores players do mundo, Plugins WordPress, Clonador de Páginas, Criador de Páginas, Sistema de PLRs Globais, Quiz Interativo, Marketplace, Fórum Secreto e muito mais. Sem upsells ou taxas ocultas."
   },
   {
     question: "Como acesso as 39 ferramentas?",

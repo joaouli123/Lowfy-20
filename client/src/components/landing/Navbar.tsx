@@ -25,7 +25,7 @@ const Navbar: React.FC<NavbarProps> = ({ toggleTheme, isDark }) => {
         { label: 'Clonador de Páginas', href: '#cloner', desc: 'Clone qualquer página' },
         { label: 'Quiz Interativo', href: '#quiz', desc: 'Engajamento viral' },
         { label: 'PLR Global', href: '#plr', desc: 'Ganhe em dólar com PLRs' },
-        { label: 'Academy', href: '#academy', desc: '+350 cursos disponíveis' },
+        { label: 'Academy', href: '#academy', desc: '+380 cursos disponíveis' },
       ]
     },
     {

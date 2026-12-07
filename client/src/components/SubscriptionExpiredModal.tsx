@@ -110,7 +110,7 @@ export function SubscriptionExpiredModal({
               </li>
               <li className="flex gap-2">
                 <span className="text-green-600 dark:text-green-400 flex-shrink-0">✓</span>
-                <span>+350 Cursos Exclusivos</span>
+                <span>+380 Cursos Exclusivos</span>
               </li>
               <li className="flex gap-2">
                 <span className="text-green-600 dark:text-green-400 flex-shrink-0">✓</span>

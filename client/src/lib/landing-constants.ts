@@ -312,7 +312,7 @@ export const MARKETPLACE_CATEGORIES = [
 export const STATS = [
   { label: 'Economia Mensal', value: 'R$ 7k+' },
   { label: 'Ferramentas', value: '39+' },
-  { label: 'Cursos', value: '350+' },
+  { label: 'Cursos', value: '380+' },
   { label: 'Membros Ativos', value: '+500' },
 ];
 

@@ -645,7 +645,7 @@ export default function Subscription() {
                     {[
                       '+39 Ferramentas de IA Premium',
                       'Criador e Clonador de Páginas',
-                      '+350 Cursos Exclusivos',
+                      '+380 Cursos Exclusivos',
                       'PLRs Globais em 7 idiomas',
                       'Automações com N8n',
                       'Suporte prioritário'
@@ -692,7 +692,7 @@ export default function Subscription() {
                     {[
                       '+39 Ferramentas de IA Premium',
                       'Criador e Clonador de Páginas',
-                      '+350 Cursos Exclusivos',
+                      '+380 Cursos Exclusivos',
                       'PLRs Globais em 7 idiomas',
                       'Automações com N8n',
                       'Suporte prioritário'
